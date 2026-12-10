@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "astro build && python3 -m http.server 8932 --directory dist",
     "validate": "python3 tools/validate-dist.py"
   },
   "dependencies": {
