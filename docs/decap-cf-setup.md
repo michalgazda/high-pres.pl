@@ -1,72 +1,65 @@
-# Decap CMS — instrukcja uruchomienia (one-time)
+# Decap CMS — logowanie (GitHub OAuth)
 
-Worker OAuth dla tej strony stoi na **prywatnym koncie Cloudflare** (michalgazda.workers.dev),
-tak samo jak annamatejska.pl — NIE na koncie Fundacji Przestrzeń Dobra.
+Panel: `https://high-pres.pl/admin/`
 
-## 0. GitHub OAuth App (jedyny krok wymagający klikania w UI)
+## Jak to jest poskładane
 
-1. https://github.com/settings/developers → **New OAuth App**
-2. Application name: `highpres-decap`
-3. Homepage URL: `https://highpres-decap-oauth.michalgazda.workers.dev`
-4. Authorization callback URL (dokładnie, bez trailing slash):
-   `https://highpres-decap-oauth.michalgazda.workers.dev/callback`
-5. Create → skopiuj **Client ID** i **Client Secret**
+- CMS to statyczne pliki w `public/admin/` (`index.html`, `decap-cms.js`, `config.yml`), wydawane razem ze stroną.
+- `config.yml` → backend `github`, repo `michalgazda/high-pres.pl`, `base_url` wskazuje na **wspólny**
+  worker OAuth: `https://annamatejska-decap-oauth.michalgazda.workers.dev` (konto prywatne
+  `michalgazda.workers.dev`, ten sam co przy annamatejska.pl i tydzienmalzenstwa.pl).
+- Worker wymienia `code` na token GitHuba i przekazuje go do panelu przez `postMessage`,
+  ale **tylko do originów z listy `ALLOWED_ORIGINS`**. Origin panelu to samo
+  `https://high-pres.pl` (bez ścieżki `/admin/`).
 
-## 1. Zaloguj wrangler na konto prywatne
+## Lista originów (worker wspólny)
 
-```bash
-cd ~/high-pres.pl/oauth-bridge
-npx wrangler login --device --browser=false
+Żyje w `~/annamatejska.pl/oauth-bridge/wrangler.toml`:
+
+```toml
+ALLOWED_ORIGINS = "https://annamatejska.pl,https://high-pres.pl,https://www.high-pres.pl,https://michalgazda.github.io,http://127.0.0.1:8890"
 ```
 
-Otwórz podany URL, wpisz kod, zatwierdź — **na prywatnym koncie** (michalgazda.workers.dev).
-Sprawdź potem: `npx wrangler whoami`.
-
-## 2. Deploy
+Po edycji deploy (działa od razu dla wszystkich stron korzystających z workera):
 
 ```bash
+cd ~/annamatejska.pl/oauth-bridge
+npx wrangler login --device --browser=false   # gdy sesja wygasła
 npx wrangler deploy
 ```
 
-Oczekiwany output:
-```
-Published highpres-decap-oauth (1.2 sec)
-  https://highpres-decap-oauth.michalgazda.workers.dev
-```
-
-Jeśli subdomena w outputcie jest inna — zaktualizuj `base_url` w `public/admin/config.yml`
-oraz callback w GitHub OAuth App (krok 0).
-
-## 3. Sekrety
+## Weryfikacja workera
 
 ```bash
-npx wrangler secret put GITHUB_CLIENT_ID      # wklej z kroku 0
-npx wrangler secret put GITHUB_CLIENT_SECRET  # wklej z kroku 0
+# 302 na GitHuba = worker żyje i ma sekrety; 503 = brak GITHUB_CLIENT_ID/SECRET; 404 = nie wdrożony
+curl -s -o /dev/null -w '%{http_code} -> %{redirect_url}\n' \
+  https://annamatejska-decap-oauth.michalgazda.workers.dev/auth
+
+# lista dozwolonych originów jest wbudowana w stronę błędu /callback
+curl -s "https://annamatejska-decap-oauth.michalgazda.workers.dev/callback?state=x" | grep -o 'https://[^"]*'
 ```
 
-## 4. Weryfikacja workera
+## Logowanie
 
-```bash
-curl -s -w "\n%{http_code} -> %{redirect_url}\n" "https://highpres-decap-oauth.michalgazda.workers.dev/auth"
-```
+1. `https://high-pres.pl/admin/` → **Login with GitHub**.
+2. Konto musi mieć **Write** w `michalgazda/high-pres.pl`.
 
-Oczekiwane: `302 -> https://github.com/login/oauth/authorize?...`
-(503 = brak sekretów; 404 na `/` jest normalne.)
+## Własny worker (opcjonalnie, izolacja)
 
-## 5. Panel
-
-https://michalgazda.github.io/high-pres.pl/admin/ → **Login with GitHub**
-
-Zaloguj się kontem GitHub, które ma **Write** na repo `michalgazda/high-pres.pl`.
+W repo jest też `oauth-bridge/` z nazwą `highpres-decap-oauth` (dziś nieużywany i nie wdrożony —
+`/auth` zwraca 404). Aby go użyć: nowa GitHub OAuth App z callbackiem
+`https://highpres-decap-oauth.michalgazda.workers.dev/callback`, `wrangler deploy`,
+`wrangler secret put GITHUB_CLIENT_ID` i `GITHUB_CLIENT_SECRET`, potem `base_url`
+w `public/admin/config.yml` na ten adres.
 
 ## Lokalnie
 
 ```bash
 cd ~/high-pres.pl
-npm run preview -- --port 8891
+npm run preview
 ```
 
-Panel: http://127.0.0.1:8891/admin/ (origin jest w `ALLOWED_ORIGINS` workera)
+Panel: http://127.0.0.1:8932/admin/ (ten origin musi być w `ALLOWED_ORIGINS` workera)
 
 ## Zawartość panelu
 
