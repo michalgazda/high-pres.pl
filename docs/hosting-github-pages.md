@@ -9,7 +9,42 @@ Poczta zostaje na OVH (MX bez zmian). Stary hosting (seohost) nie jest już potr
 `npm ci` → `npm run build` (base `/`) → `npm run validate` → deploy na Pages.
 `public/CNAME` ustawia domenę `high-pres.pl` dla Pages.
 
-## Rekordy DNS (panel OVH → Domeny → Strefa DNS → high-pres.pl)
+## Wariant A: Cloudflare (przypięcie domeny w panelu seohost)
+
+Domena zostaje zarejestrowana w OVH, ale serwery nazw przełączamy na Cloudflare.
+W panelu seohost: Domeny → high-pres.pl → **Cloudflare / DNS** (seohost ma integrację)
+lub ręcznie w Cloudflare: „Add site” → przepisać rekordy → zmienić NS w OVH na
+`xxx.ns.cloudflare.com` / `yyy.ns.cloudflare.com`.
+
+Rekordy w strefie Cloudflare (`high-pres.pl`):
+
+| Typ | Nazwa | Wartość | Proxy |
+| --- | --- | --- | --- |
+| A | @ | 185.199.108.153 | DNS only (szara chmurka) |
+| A | @ | 185.199.109.153 | DNS only |
+| A | @ | 185.199.110.153 | DNS only |
+| A | @ | 185.199.111.153 | DNS only |
+| CNAME | www | michalgazda.github.io | DNS only |
+| MX | @ | mx1..mx3.mail.ovh.net (priorytety 1/5/100) | — (poczta zostaje na OVH) |
+| TXT | @ | `v=spf1 include:mx.ovh.com ~all` | — |
+| TXT | @ | `google-site-verification=...` | — |
+
+Proxy zostawiamy **wyłączone** (DNS only) — GitHub Pages sam wystawi certyfikat Let's Encrypt.
+Po włączeniu proxy trzeba by ustawić SSL/TLS na Full i liczyć się z pętlą przekierowań.
+
+**mach24.pl (przekierowanie 301):** dodać strefę `mach24.pl` w Cloudflare, rekord
+`A @ 192.0.2.1` (placeholder) z proxy **włączonym**, potem Rules → **Redirect Rules**:
+
+- If hostname in (`mach24.pl`, `www.mach24.pl`) → Dynamic redirect 301 → `https://high-pres.pl/`
+  (zachowując ścieżkę: `concat("https://high-pres.pl", http.request.uri.path)`).
+
+## Wariant B: docelowo OVH (po przepięciu)
+
+Później wystarczy przepisać te same rekordy do strefy OVH i przełączyć NS z powrotem na
+`dns100.ovh.net` / `dns200.ovh.net`. Cloudflare wtedy wypada z obiegu — mach24.pl robimy
+wtedy przez OVH „Redirection” (301).
+
+## Rekordy DNS OVH (wariant docelowy)
 
 | Typ | Nazwa | Wartość | TTL |
 | --- | --- | --- | --- |
