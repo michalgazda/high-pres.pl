@@ -12,7 +12,9 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: false
+  # Anuluj poprzedni run: dwa równoległe deploye na Pages zjadają sobie artefakt
+  # ("No artifacts named github-pages were found for this workflow run")
+  cancel-in-progress: true
 
 jobs:
   build:
