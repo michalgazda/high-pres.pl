@@ -12,4 +12,6 @@ export default defineConfig({
   output: 'static',
   outDir: './dist',
   compressHTML: false,
+  // Skrypty z src/scripts trzymamy jako osobne pliki z hashem (cache-busting przy CF proxy)
+  vite: { build: { assetsInlineLimit: 0 } },
 });
