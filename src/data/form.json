@@ -2,7 +2,7 @@
   "form": {
     "provider": "web3forms",
     "endpoint": "https://api.web3forms.com/submit",
-    "accessKey": "",
+    "accessKey": "841284e4-d577-49bc-9cdb-20b4aa07129e",
     "recipient": "biuro@high-pres.pl",
     "subject": "Nowe zapytanie z high-pres.pl",
     "fromName": "Formularz high-pres.pl",
