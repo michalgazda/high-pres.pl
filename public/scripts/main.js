@@ -108,39 +108,79 @@
 
   initGalleries();
 
-  // Contact form (Web3Forms)
+  // Contact form — Web3Forms (+hCaptcha). Gdy brak klucza: fallback na klienta poczty.
   var form = document.getElementById('contact-form');
   if (form) {
+    var captchaOn = form.getAttribute('data-captcha') === 'on';
+    var hasKey = form.getAttribute('data-has-key') === 'yes';
+    var recipient = form.getAttribute('data-recipient') || 'biuro@high-pres.pl';
+
+    var setStatus = function (el, text, cls) {
+      el.textContent = text;
+      el.className = 'form-status' + (cls ? ' ' + cls : '');
+    };
+
+    var mailtoFallback = function (data, status) {
+      var lines = [
+        'Imię i nazwisko: ' + (data.get('imie') || ''),
+        'E-mail: ' + (data.get('email') || ''),
+        'Telefon: ' + (data.get('telefon') || ''),
+        '',
+        String(data.get('wiadomosc') || '')
+      ];
+      window.location.href = 'mailto:' + recipient +
+        '?subject=' + encodeURIComponent('Zapytanie ze strony high-pres.pl') +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+      setStatus(status, 'Otwieram Twój program pocztowy — wystarczy kliknąć „Wyślij”. Możesz też napisać bezpośrednio na ' + recipient + '.', 'is-success');
+    };
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var status = form.querySelector('.form-status');
       var btn = form.querySelector('[type="submit"]');
-      status.textContent = '';
-      status.className = 'form-status';
-      btn.disabled = true;
       var original = btn.textContent;
-      btn.textContent = 'Wysyłanie…';
+
+      var honeypot = form.querySelector('input[name="botcheck"]');
+      if (honeypot && honeypot.checked) return;
 
       var data = new FormData(form);
-      fetch(form.action, { method: 'POST', body: data })
+
+      if (!hasKey) {
+        mailtoFallback(data, status);
+        return;
+      }
+
+      if (captchaOn) {
+        var token = form.querySelector('textarea[name="h-captcha-response"]');
+        if (!token || !token.value) {
+          setStatus(status, 'Najpierw potwierdź, że nie jesteś robotem (checkbox powyżej).', 'is-error');
+          return;
+        }
+      }
+
+      setStatus(status, '', '');
+      btn.disabled = true;
+      btn.textContent = 'Wysyłanie…';
+
+      fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
         .then(function (r) { return r.text(); })
         .then(function (text) {
           var res;
-          try { res = JSON.parse(text); } catch (e) { res = { success: false, message: text }; }
+          try { res = JSON.parse(text); } catch (err) { res = { success: false, message: text }; }
           if (res.success) {
-            status.textContent = 'Dziękujemy! Wiadomość wysłana — odpowiemy w ciągu 48 godzin.';
-            status.className = 'form-status is-success';
+            setStatus(status, 'Dziękujemy! Zapytanie zostało wysłane — odpowiemy w ciągu 48 godzin.', 'is-success');
             form.reset();
+            if (window.hcaptcha && window.hcaptcha.reset) window.hcaptcha.reset();
           } else {
-            status.textContent = 'Błąd: ' + (res.message || 'nieznany błąd. Spróbuj ponownie lub napisz bezpośrednio na biuro@high-pres.pl');
-            status.className = 'form-status is-error';
+            setStatus(status, 'Nie udało się wysłać: ' + (res.message || 'nieznany błąd') + '. Spróbuj ponownie lub napisz na ' + recipient + '.', 'is-error');
+            if (window.hcaptcha && window.hcaptcha.reset) window.hcaptcha.reset();
           }
           btn.disabled = false;
           btn.textContent = original;
         })
         .catch(function () {
-          status.textContent = 'Wystąpił błąd połączenia. Napisz proszę bezpośrednio na biuro@high-pres.pl';
-          status.className = 'form-status is-error';
+          setStatus(status, 'Błąd połączenia. Napisz proszę bezpośrednio na ' + recipient + '.', 'is-error');
+          if (window.hcaptcha && window.hcaptcha.reset) window.hcaptcha.reset();
           btn.disabled = false;
           btn.textContent = original;
         });

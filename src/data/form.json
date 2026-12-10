@@ -1,0 +1,11 @@
+{
+  "form": {
+    "provider": "web3forms",
+    "endpoint": "https://api.web3forms.com/submit",
+    "accessKey": "",
+    "recipient": "biuro@high-pres.pl",
+    "subject": "Nowe zapytanie z high-pres.pl",
+    "fromName": "Formularz high-pres.pl",
+    "captcha": true
+  }
+}

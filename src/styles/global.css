@@ -661,8 +661,24 @@ ul.check-list li::before {
   font-size: 0.82rem;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
+/* Tablety: nawigacja kompaktowa; poniżej 900px menu hamburger */
+@media (max-width: 1120px) {
+  .nav {
+    padding: 0 16px;
+  }
+  .nav-links {
+    gap: 0;
+  }
+  .nav-links a {
+    padding: 8px 9px;
+    font-size: 0.79rem;
+  }
+  .brand {
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+  }
+}
+@media (max-width: 900px) {
   .nav-links {
     display: none;
     position: absolute;
@@ -671,6 +687,7 @@ ul.check-list li::before {
     right: 0;
     background: var(--white);
     flex-direction: column;
+    align-items: stretch;
     padding: 12px;
     border-bottom: 1px solid var(--gray-200);
     box-shadow: 0 4px 12px rgba(0,0,0,0.08);
@@ -678,9 +695,17 @@ ul.check-list li::before {
   .nav-links.open {
     display: flex;
   }
+  .nav-links a {
+    padding: 12px 14px;
+    font-size: 0.95rem;
+  }
   .menu-toggle {
     display: block;
   }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
 
   .hero h1 {
     font-size: 1.8rem;

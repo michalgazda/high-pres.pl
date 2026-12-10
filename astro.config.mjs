@@ -1,8 +1,15 @@
 import { defineConfig } from 'astro/config';
 
+// Hosting: GitHub Pages z własną domeną high-pres.pl (base = '/').
+// BASE_PATH / SITE_URL pozwalają zbudować wersję pod adresem
+// https://michalgazda.github.io/high-pres.pl/ (BASE_PATH=/high-pres.pl/) np. do testów.
+const basePath = process.env.BASE_PATH ?? '/';
+const siteUrl = process.env.SITE_URL ?? 'https://high-pres.pl';
+
 export default defineConfig({
-  site: 'https://high-pres.pl',
-  base: '/high-pres.pl/',
+  site: siteUrl,
+  base: basePath,
   output: 'static',
   outDir: './dist',
+  compressHTML: false,
 });

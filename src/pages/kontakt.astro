@@ -2,10 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import siteRaw from '../data/site.json';
 import kontaktRaw from '../data/kontakt.json';
+import formRaw from '../data/form.json';
 
 const base = import.meta.env.BASE_URL;
 const site = (siteRaw as any).site;
 const k = (kontaktRaw as any).kontakt;
+const f = (formRaw as any).form;
 ---
 
 <BaseLayout
@@ -58,19 +60,28 @@ const k = (kontaktRaw as any).kontakt;
 
       <div>
         <h3 style="margin-bottom:20px">Formularz kontaktowy</h3>
-        <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="REPLACE_WITH_WEB3FORMS_KEY" />
-          <input type="hidden" name="subject" value="Nowe zapytanie z high-pres.pl" />
-          <input type="hidden" name="from_name" value="Formularz high-pres.pl" />
+        <form
+          id="contact-form"
+          class="contact-form"
+          action={f.endpoint}
+          method="POST"
+          data-recipient={f.recipient}
+          data-captcha={f.captcha ? 'on' : 'off'}
+          data-has-key={f.accessKey ? 'yes' : 'no'}
+        >
+          <input type="hidden" name="access_key" value={f.accessKey} />
+          <input type="hidden" name="subject" value={f.subject} />
+          <input type="hidden" name="from_name" value={f.fromName} />
           <div class="form-row">
-              <label>Imię i nazwisko *<input type="text" name="imie" placeholder="np. Anna Kowalska" required /></label>
-            <label>Adres e-mail *<input type="email" name="email" placeholder="np. anna@example.com" required /></label>
+              <label>Imię i nazwisko *<input type="text" name="imie" autocomplete="name" placeholder="np. Anna Kowalska" required /></label>
+            <label>Adres e-mail *<input type="email" name="email" autocomplete="email" placeholder="np. anna@example.com" required /></label>
           </div>
-          <label>Telefon<input type="tel" name="telefon" placeholder="np. 575 794 482" /></label>
-          <label>Wiadomość *<textarea name="wiadomosc" rows="6" placeholder="Materiał, wymiary, ilość…" required></textarea></label>
-          <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
+          <label>Telefon<input type="tel" name="telefon" autocomplete="tel" placeholder="np. 575 794 482" /></label>
+          <label>Wiadomość *<textarea name="wiadomosc" rows="6" placeholder="Materiał, wymiary, ilość, termin…" required></textarea></label>
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+          {f.captcha && <div class="h-captcha" data-captcha="true" data-theme="light"></div>}
           <button class="btn" type="submit">Wyślij zapytanie</button>
-          <p class="form-status" aria-live="polite"></p>
+          <p class="form-status" aria-live="polite" role="status"></p>
           <p class="form-note">Twoje dane wykorzystamy wyłącznie do odpowiedzi na zapytanie. Wysyłając formularz, akceptujesz <a href={`${base}polityka-prywatnosci/`}>politykę prywatności</a>.</p>
         </form>
       </div>
@@ -88,4 +99,4 @@ const k = (kontaktRaw as any).kontakt;
   </section>
 </BaseLayout>
 
-<script is:inline src="https://js.hcaptcha.com/1/api.js" defer></script>
+{f.captcha && <script is:inline src="https://web3forms.com/client/script.js" async defer></script>}
