@@ -1,0 +1,22 @@
+---
+// Strona przekierowująca (stare adresy WordPressa → nowa struktura adresów)
+export interface Props {
+  to: string;
+}
+const { to } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Przekierowanie…</title>
+    <link rel="canonical" href={to} />
+    <meta name="robots" content="noindex, follow" />
+    <meta http-equiv="refresh" content={`0; url=${to}`} />
+  </head>
+  <body>
+    <p>Ta strona zmieniła adres. Przenoszę do <a href={to}>{to}</a>…</p>
+    <script is:inline define:vars={{ to }}>location.replace(to);</script>
+  </body>
+</html>

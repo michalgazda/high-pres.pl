@@ -39,8 +39,11 @@ class PageParser(HTMLParser):
 errors = []
 pages = sorted(DIST.rglob("*.html"))
 for page in pages:
+    raw = page.read_text(errors="replace")
+    if 'http-equiv="refresh"' in raw:
+        continue  # strona-przekierowanie (stary adres → nowy)
     parser = PageParser()
-    parser.feed(page.read_text(errors="replace"))
+    parser.feed(raw)
     if parser.title != 1: errors.append(f"{page}: expected one title")
     if parser.description != 1: errors.append(f"{page}: expected one description")
     if parser.h1 != 1: errors.append(f"{page}: expected one h1")

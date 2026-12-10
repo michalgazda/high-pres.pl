@@ -73,14 +73,14 @@ const f = (formRaw as any).form;
           <input type="hidden" name="subject" value={f.subject} />
           <input type="hidden" name="from_name" value={f.fromName} />
           <div class="form-row">
-              <label>Imię i nazwisko *<input type="text" name="imie" autocomplete="name" placeholder="np. Anna Kowalska" required /></label>
-            <label>Adres e-mail *<input type="email" name="email" autocomplete="email" placeholder="np. anna@example.com" required /></label>
+              <label>Imię *<input type="text" name="Imię" autocomplete="given-name" placeholder="np. Anna" required /></label>
+              <label>Nazwisko *<input type="text" name="Nazwisko" autocomplete="family-name" placeholder="np. Kowalska" required /></label>
           </div>
-          <label>Telefon<input type="tel" name="telefon" autocomplete="tel" placeholder="np. 575 794 482" /></label>
-          <label>Wiadomość *<textarea name="wiadomosc" rows="6" placeholder="Materiał, wymiary, ilość, termin…" required></textarea></label>
+          <label>Adres e-mail *<input type="email" name="E-mail" autocomplete="email" placeholder="np. anna@example.com" required /></label>
+          <label>Komentarz lub wiadomość *<textarea name="Wiadomość" rows="6" placeholder="Materiał, wymiary, ilość, termin…" required></textarea></label>
           <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
           {f.captcha && <div class="h-captcha" data-captcha="true" data-theme="light"></div>}
-          <button class="btn" type="submit">Wyślij zapytanie</button>
+          <button class="btn" type="submit">Prześlij</button>
           <p class="form-status" aria-live="polite" role="status"></p>
           <p class="form-note">Twoje dane wykorzystamy wyłącznie do odpowiedzi na zapytanie. Wysyłając formularz, akceptujesz <a href={`${base}polityka-prywatnosci/`}>politykę prywatności</a>.</p>
         </form>

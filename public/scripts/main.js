@@ -122,11 +122,11 @@
 
     var mailtoFallback = function (data, status) {
       var lines = [
-        'Imię i nazwisko: ' + (data.get('imie') || ''),
-        'E-mail: ' + (data.get('email') || ''),
-        'Telefon: ' + (data.get('telefon') || ''),
+        'Imię: ' + (data.get('Imię') || ''),
+        'Nazwisko: ' + (data.get('Nazwisko') || ''),
+        'E-mail: ' + (data.get('E-mail') || ''),
         '',
-        String(data.get('wiadomosc') || '')
+        String(data.get('Wiadomość') || '')
       ];
       window.location.href = 'mailto:' + recipient +
         '?subject=' + encodeURIComponent('Zapytanie ze strony high-pres.pl') +

@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteRaw from '../data/site.json';
+
+const base = import.meta.env.BASE_URL;
+const site = (siteRaw as any).site;
+const links = [
+  { href: '/', label: 'Strona główna' },
+  { href: '/technologia/', label: 'Technologia' },
+  { href: '/uslugi/', label: 'Usługi' },
+  { href: '/wyceny/', label: 'Wyceny' },
+  { href: '/kontakt/', label: 'Kontakt' },
+];
+---
+
+<BaseLayout
+  title={`Nie znaleziono strony (404) — ${site.companyShort}`}
+  description={`Nie znaleziono strony. Sprawdź adres lub skontaktuj się: tel. ${site.phone1}, ${site.email1}.`}
+  noindex
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Nie znaleziono tej strony</h1>
+      <p>Adres mógł się zmienić po odświeżeniu strony internetowej. Wybierz jedną z poniższych sekcji.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <ul class="footer-list">
+        {links.map((l) => (
+          <li><a href={base + l.href.slice(1)}>{l.label}</a></li>
+        ))}
+      </ul>
+      <p style="margin-top:28px">
+        Potrzebujesz wyceny cięcia wodą? Zadzwoń: <a href={`tel:${site.phone1Href}`}>{site.phone1}</a>
+        lub napisz: <a href={`mailto:${site.email1}`}>{site.email1}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
