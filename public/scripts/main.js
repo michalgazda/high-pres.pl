@@ -120,6 +120,16 @@
       el.className = 'form-status' + (cls ? ' ' + cls : '');
     };
 
+    // hCaptcha: token jest jednorazowy i wygasa (~2 min). Po błędzie trzeba wyczyścić pole
+    // i zresetować widget, inaczej kolejna wysyłka leci z tym samym, odrzuconym tokenem.
+    var clearCaptcha = function () {
+      var fields = form.querySelectorAll('textarea[name="h-captcha-response"], textarea[name="g-recaptcha-response"]');
+      for (var i = 0; i < fields.length; i++) fields[i].value = '';
+      if (window.hcaptcha && typeof window.hcaptcha.reset === 'function') {
+        try { window.hcaptcha.reset(); } catch (err) {}
+      }
+    };
+
     var mailtoFallback = function (data, status) {
       var lines = [
         'Imie: ' + (data.get('Imie') || ''),
@@ -170,17 +180,22 @@
           if (res.success) {
             setStatus(status, 'Dziękujemy! Zapytanie zostało wysłane — odpowiemy w ciągu 48 godzin.', 'is-success');
             form.reset();
-            if (window.hcaptcha && window.hcaptcha.reset) window.hcaptcha.reset();
+            clearCaptcha();
           } else {
-            setStatus(status, 'Nie udało się wysłać: ' + (res.message || 'nieznany błąd') + '. Spróbuj ponownie lub napisz na ' + recipient + '.', 'is-error');
-            if (window.hcaptcha && window.hcaptcha.reset) window.hcaptcha.reset();
+            var msg = String(res.message || 'nieznany błąd');
+            clearCaptcha();
+            if (/hcaptcha/i.test(msg)) {
+              setStatus(status, 'Captcha wygasła lub została już użyta — zaznacz ponownie „Nie jestem robotem” i wyślij jeszcze raz.', 'is-error');
+            } else {
+              setStatus(status, 'Nie udało się wysłać: ' + msg + '. Spróbuj ponownie lub napisz na ' + recipient + '.', 'is-error');
+            }
           }
           btn.disabled = false;
           btn.textContent = original;
         })
         .catch(function () {
           setStatus(status, 'Błąd połączenia. Napisz proszę bezpośrednio na ' + recipient + '.', 'is-error');
-          if (window.hcaptcha && window.hcaptcha.reset) window.hcaptcha.reset();
+          clearCaptcha();
           btn.disabled = false;
           btn.textContent = original;
         });
