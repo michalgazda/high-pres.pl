@@ -97,6 +97,8 @@ const f = (formRaw as any).form;
       </div>
     </div>
   </section>
+<Fragment slot="scripts">
+  {f.captcha && <script is:inline src="https://web3forms.com/client/script.js" async defer></script>}
+</Fragment>
 </BaseLayout>
 
-{f.captcha && <script is:inline src="https://web3forms.com/client/script.js" async defer></script>}
