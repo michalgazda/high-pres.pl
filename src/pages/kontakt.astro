@@ -73,11 +73,11 @@ const f = (formRaw as any).form;
           <input type="hidden" name="subject" value={f.subject} />
           <input type="hidden" name="from_name" value={f.fromName} />
           <div class="form-row">
-              <label>Imię *<input type="text" name="Imię" autocomplete="given-name" placeholder="np. Anna" required /></label>
+              <label>Imię *<input type="text" name="Imie" autocomplete="given-name" placeholder="np. Anna" required /></label>
               <label>Nazwisko *<input type="text" name="Nazwisko" autocomplete="family-name" placeholder="np. Kowalska" required /></label>
           </div>
           <label>Adres e-mail *<input type="email" name="E-mail" autocomplete="email" placeholder="np. anna@example.com" required /></label>
-          <label>Komentarz lub wiadomość *<textarea name="Wiadomość" rows="6" placeholder="Materiał, wymiary, ilość, termin…" required></textarea></label>
+          <label>Komentarz lub wiadomość *<textarea name="Wiadomosc" rows="6" placeholder="Materiał, wymiary, ilość, termin…" required></textarea></label>
           <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
           {f.captcha && <div class="h-captcha" data-captcha="true" data-theme="light"></div>}
           <button class="btn" type="submit">Prześlij</button>
