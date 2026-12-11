@@ -12,7 +12,7 @@ const f = (formRaw as any).form;
 
 <BaseLayout
   title={`Kontakt — ${site.companyShort} | Dane teleadresowe`}
-  description={`${site.companyShort}, ${site.street}, ${site.postalCode} ${site.city}. Tel. ${site.phone1}. Formularz kontaktowy i dane teleadresowe. Godziny otwarcia: pon–pt 7:30–16:30. Poprzednio ${site.previousName}.`}
+  description={`${site.companyShort}, ${site.street}, ${site.postalCode} ${site.city}. Tel. ${site.phone1}. Formularz kontaktowy i dane teleadresowe. Godziny otwarcia: pon–pt 7:30–16:30.`}
   canonical="https://high-pres.pl/kontakt/"
 >
   <section class="page-hero">
@@ -28,7 +28,7 @@ const f = (formRaw as any).form;
         <h3>Dane teleadresowe</h3>
         <div class="info-row">
           <strong>Firma</strong>
-          <span>{site.company}<br /><small>Poprzednio {site.previousNameLong}</small></span>
+          <span>{site.company}</span>
         </div>
         <div class="info-row">
           <strong>Adres</strong>
