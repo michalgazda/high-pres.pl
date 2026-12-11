@@ -96,40 +96,87 @@ h1, h2, h3, h4 {
 }
 
 /* Holiday bar */
-.holiday-bar {
+.notice-popup {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  background: var(--orange-warm);
-  color: var(--white);
-  padding: 10px 0;
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-align: center;
-  animation: slideDown 0.3s ease;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1200;
+  width: min(380px, calc(100vw - 32px));
+  padding: 20px 44px 20px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-left: 3px solid var(--blue-accent);
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: 0 20px 45px rgba(10, 37, 64, 0.18), 0 2px 6px rgba(10, 37, 64, 0.08);
+  animation: noticeIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-.holiday-bar .container {
+.notice-popup.is-closing {
+  animation: noticeOut 0.25s ease forwards;
+}
+.notice-popup__title {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--blue-deep);
+}
+.notice-popup__text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--gray-800);
+}
+.notice-popup__cta {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--blue-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.notice-popup__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 34px;
+  height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-}
-#holiday-close {
-  background: none;
   border: none;
-  color: white;
-  font-size: 1.1rem;
+  border-radius: 50%;
+  background: rgba(10, 37, 64, 0.06);
+  color: var(--gray-800);
+  font-size: 1.25rem;
+  line-height: 1;
   cursor: pointer;
-  padding: 2px 8px;
-  border-radius: 4px;
-  opacity: 0.8;
+  transition: background 0.2s, color 0.2s;
 }
-#holiday-close:hover {
-  opacity: 1;
-  background: rgba(255,255,255,0.15);
+.notice-popup__close:hover {
+  background: rgba(10, 37, 64, 0.14);
+  color: var(--blue-deep);
 }
+@keyframes noticeIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes noticeOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(10px) scale(0.98); }
+}
+@media (max-width: 600px) {
+  .notice-popup {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    width: auto;
+    padding: 18px 42px 18px 18px;
+  }
+}
+
 
 @keyframes slideDown {
   from { transform: translateY(-100%); }

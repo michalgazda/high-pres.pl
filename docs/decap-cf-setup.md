@@ -80,5 +80,10 @@ Kolekcje w `public/admin/config.yml` — wszystko z `src/data/*.json`:
 | Wyceny | `src/data/wyceny.json` |
 | Kontakt | `src/data/kontakt.json` |
 
+Kolekcja **„Ogłoszenie (popup)"** → `src/data/ogloszenie.json`: włącza na stronie głównej
+półprzezroczysty popup (np. przerwa świąteczna). Pola: `aktywne`, `tytul`, `tresc`,
+opcjonalny przycisk (`przyciskTekst` + `przyciskLink`), `autoZamknijSekundy` (0 = nie znika sam),
+`moznaZamknac`, `pokazNaStronieGlownej`, `pokazRazNaSesje`.
+
 Formularz kontaktowy ma osobną konfigurację: `src/data/form.json` (klucz Web3Forms, captcha).
 Publikacja: `publish_mode: editorial_workflow` — zapis tworzy draft, publikacja = commit → deploy Pages.

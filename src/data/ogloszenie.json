@@ -1,0 +1,13 @@
+{
+  "ogloszenie": {
+    "aktywne": false,
+    "tytul": "Przerwa w pracy firmy",
+    "tresc": "Informujemy, że w dniach 23.12–02.01 biuro jest nieczynne. Zapytania wysłane przez formularz odpowiemy po powrocie. Wesołych Świąt!",
+    "przyciskTekst": "",
+    "przyciskLink": "",
+    "autoZamknijSekundy": 30,
+    "moznaZamknac": true,
+    "pokazNaStronieGlownej": true,
+    "pokazRazNaSesje": true
+  }
+}

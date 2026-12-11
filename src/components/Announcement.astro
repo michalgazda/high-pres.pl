@@ -1,0 +1,81 @@
+---
+// Popup ogłoszeniowy (przerwy w pracy, święta) — sterowany z panelu Decap CMS.
+// Konfiguracja: src/data/ogloszenie.json
+import raw from '../data/ogloszenie.json';
+
+const o = (raw as any).ogloszenie;
+const base = import.meta.env.BASE_URL;
+const basePath = base.replace(/\/$/, '');
+const pagePath = Astro.url.pathname.replace(new RegExp(`^${basePath}`), '') || '/';
+const isHome = pagePath === '/' || pagePath === '/index.html';
+
+const show = o.aktywne && (!o.pokazNaStronieGlownej || isHome);
+const closable = o.moznaZamknac !== false;
+const autoSeconds = Number(o.autoZamknijSekundy) > 0 ? Number(o.autoZamknijSekundy) : 0;
+const ctaHref = o.przyciskLink
+  ? (o.przyciskLink.startsWith('/') ? base + o.przyciskLink.slice(1) : o.przyciskLink)
+  : '';
+const hasCta = Boolean(o.przyciskTekst && ctaHref);
+
+// Klucz sesji: ten sam komunikat nie wraca po zamknięciu
+const key = `${o.tytul || ''}|${o.tresc || ''}`
+  .split('')
+  .reduce((acc: number, ch: string) => ((acc * 31 + ch.charCodeAt(0)) % 2147483647), 7);
+---
+
+{show && (
+  <div
+    id="notice-popup"
+    class="notice-popup"
+    role="status"
+    aria-live="polite"
+    data-auto={autoSeconds}
+    data-once={o.pokazRazNaSesje ? '1' : '0'}
+    data-key={`hp-notice-${key}`}
+  >
+    {closable && (
+      <button type="button" class="notice-popup__close" aria-label="Zamknij ogłoszenie">&times;</button>
+    )}
+    {o.tytul && <p class="notice-popup__title">{o.tytul}</p>}
+    {o.tresc && <p class="notice-popup__text">{o.tresc}</p>}
+    {hasCta && (
+      <a class="notice-popup__cta" href={ctaHref}>{o.przyciskTekst}</a>
+    )}
+  </div>
+)}
+
+{show && (
+  <script is:inline>
+    (function () {
+      var el = document.getElementById('notice-popup');
+      if (!el) return;
+
+      var once = el.dataset.once === '1';
+      var storeKey = el.dataset.key || 'hp-notice';
+      var closed = false;
+
+      try {
+        if (once && sessionStorage.getItem(storeKey) === '1') {
+          el.remove();
+          return;
+        }
+      } catch (e) {}
+
+      function hide() {
+        if (closed) return;
+        closed = true;
+        el.classList.add('is-closing');
+        if (once) {
+          try { sessionStorage.setItem(storeKey, '1'); } catch (e) {}
+        }
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 260);
+      }
+
+      var btn = el.querySelector('.notice-popup__close');
+      if (btn) btn.addEventListener('click', hide);
+
+      var auto = parseInt(el.dataset.auto, 10);
+      if (auto > 0) setTimeout(hide, auto * 1000);
+    })();
+  </script>
+)}

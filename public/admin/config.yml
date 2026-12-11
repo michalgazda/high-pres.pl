@@ -208,3 +208,38 @@ collections:
           - { label: "Podtytuł", name: "pageSubtitle", widget: "string" }
           - { label: "Dojazd — nagłówek", name: "driveTitle", widget: "string" }
           - { label: "Dojazd — podtytuł", name: "driveSubtitle", widget: "string" }
+  - name: "ogloszenie"
+    label: "Ogłoszenie (popup)"
+    editor:
+      preview: false
+    files:
+      - name: "ogloszenie-popup"
+        label: "Popup na stronie głównej"
+        file: "src/data/ogloszenie.json"
+        fields:
+          - label: "Pokaż popup"
+            name: "aktywne"
+            widget: "boolean"
+            default: false
+            hint: "Włącz, gdy ma się pojawić ogłoszenie o przerwie w pracy."
+          - { label: "Tytuł", name: "tytul", widget: "string", hint: "np. Przerwa w pracy firmy" }
+          - label: "Treść"
+            name: "tresc"
+            widget: "text"
+            hint: "np. W dniach 23.12–02.01 biuro jest nieczynne. Zapraszamy od 03.01."
+          - { label: "Przycisk — tekst (opcjonalnie)", name: "przyciskTekst", widget: "string", required: false }
+          - { label: "Przycisk — link (opcjonalnie)", name: "przyciskLink", widget: "string", required: false, hint: "np. /kontakt/" }
+          - label: "Zamknij automatycznie po (sekundy)"
+            name: "autoZamknijSekundy"
+            widget: "number"
+            default: 30
+            value_type: "int"
+            min: 0
+            hint: "0 = popup nie zniknie sam; można go wtedy tylko zamknąć ręcznie."
+          - { label: "Można zamknąć przyciskiem ✕", name: "moznaZamknac", widget: "boolean", default: true }
+          - { label: "Tylko na stronie głównej", name: "pokazNaStronieGlownej", widget: "boolean", default: true }
+          - label: "Pokaż tylko raz na sesję"
+            name: "pokazRazNaSesje"
+            widget: "boolean"
+            default: true
+            hint: "Po zamknięciu popup nie wraca do końca sesji przeglądarki."

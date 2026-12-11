@@ -2,8 +2,8 @@
 // Base Layout — shared shell for high-pres.pl site
 import siteRaw from '../data/site.json';
 import '../styles/global.css';
-import holidayScript from '../scripts/holiday.js?url';
 import mainScript from '../scripts/main.js?url';
+import Announcement from '../components/Announcement.astro';
 const base = import.meta.env.BASE_URL;
 const site = (siteRaw as any).site;
 
@@ -95,14 +95,6 @@ const links = [
   })} />
 </head>
 <body>
-  <!-- Holiday/break notice bar -->
-  <div id="holiday-notice" class="holiday-bar" style="display:none">
-    <div class="container">
-      <span id="holiday-text"></span>
-      <button id="holiday-close" aria-label="Zamknij">✕</button>
-    </div>
-  </div>
-
   <header>
     <nav class="nav">
       <a class="brand" href={base}>
@@ -155,8 +147,8 @@ const links = [
     </div>
   </footer>
 
-  <script is:inline src={holidayScript}></script>
   <script is:inline src={mainScript}></script>
+  <Announcement />
   <slot name="scripts" />
 </body>
 </html>
