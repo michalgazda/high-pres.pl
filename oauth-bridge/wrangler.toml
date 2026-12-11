@@ -7,4 +7,4 @@ compatibility_date = "2026-01-01"
 #   npx wrangler secret put GITHUB_CLIENT_SECRET
 [vars]
 # Comma-separated list of origins allowed to receive the token via postMessage
-ALLOWED_ORIGINS = "https://high-pres.pl,https://www.high-pres.pl,https://michalgazda.github.io,http://127.0.0.1:8891"
+ALLOWED_ORIGINS = "https://high-pres.pl,https://www.high-pres.pl,https://michalgazda.github.io,http://127.0.0.1:8932,http://localhost:8932"
