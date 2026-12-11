@@ -1,8 +1,8 @@
 {
   "ogloszenie": {
-    "aktywne": false,
-    "tytul": "Przerwa w pracy firmy",
-    "tresc": "Informujemy, że w dniach 23.12–02.01 biuro jest nieczynne. Zapytania wysłane przez formularz odpowiemy po powrocie. Wesołych Świąt!",
+    "aktywne": true,
+    "tytul": "Przerwa świąteczna",
+    "tresc": "Ostatni dzień pracy przed przerwą świąteczną: 18.12.2026. Wracamy do pracy 07.01.2027. Dziękujemy za współpracę w mijającym roku i życzymy zdrowych, spokojnych Świąt Bożego Narodzenia oraz szczęśliwego Nowego Roku!",
     "przyciskTekst": "",
     "przyciskLink": "",
     "autoZamknijSekundy": 30,
