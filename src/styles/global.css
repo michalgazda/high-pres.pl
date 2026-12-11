@@ -98,11 +98,11 @@ h1, h2, h3, h4 {
 /* Holiday bar */
 .notice-popup {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  top: calc(var(--nav-height) + 20px);
+  right: 28px;
   z-index: 1200;
-  width: min(380px, calc(100vw - 32px));
-  padding: 20px 44px 20px 22px;
+  width: min(460px, calc(100vw - 40px));
+  padding: 26px 52px 26px 26px;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.65);
   border-left: 3px solid var(--blue-accent);
@@ -118,14 +118,14 @@ h1, h2, h3, h4 {
 .notice-popup__title {
   margin: 0 0 8px;
   font-family: var(--font-heading);
-  font-size: 1.02rem;
+  font-size: 1.18rem;
   font-weight: 700;
   color: var(--blue-deep);
 }
 .notice-popup__text {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.55;
+  font-size: 0.98rem;
+  line-height: 1.6;
   color: var(--gray-800);
 }
 .notice-popup__cta {
@@ -160,20 +160,26 @@ h1, h2, h3, h4 {
   color: var(--blue-deep);
 }
 @keyframes noticeIn {
-  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  from { opacity: 0; transform: translateY(-14px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 @keyframes noticeOut {
   from { opacity: 1; transform: translateY(0) scale(1); }
-  to { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 0; transform: translateY(-10px) scale(0.98); }
 }
 @media (max-width: 600px) {
   .notice-popup {
-    right: 12px;
-    left: 12px;
-    bottom: 12px;
+    top: calc(var(--nav-height) + 10px);
+    right: 10px;
+    left: 10px;
     width: auto;
-    padding: 18px 42px 18px 18px;
+    padding: 20px 44px 20px 18px;
+  }
+  .notice-popup__title {
+    font-size: 1.06rem;
+  }
+  .notice-popup__text {
+    font-size: 0.94rem;
   }
 }
 
